@@ -4,7 +4,7 @@
 venv/
 
 # Ignore local test images
-test-local/
+#test-local/
 
 # Python
 __pycache__
