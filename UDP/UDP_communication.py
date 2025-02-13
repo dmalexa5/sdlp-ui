@@ -65,8 +65,6 @@ def send_bytes(data):
 
     return response
 
-file_path = r"C:\Users\dmale\OneDrive\Desktop\Personal\Active Research\DMPM Lab\Visitech Scrolling DLP Projector\libluxbeam-master\examples\rle_demo\1920x20000-1bit.bmp"
-
 def read_bmp_file(file_path):
     with open(file_path, 'rb') as file:
         # Skip bitmap header (54 bytes for typical BMP)
@@ -102,7 +100,9 @@ def start_sequencer():
 #-------------------------------------    
 # Scroll a 1920x20000 image
 #-------------------------------------
-        
+
+file_path = r'.\test\test-repo\1920x20000_Test1.bmp'
+
 # prepare the projector
 r = send_bytes(command_dict['set_image_type_to_4']) # set image type to bitmap
 if r != OK: print(r)
@@ -110,7 +110,7 @@ r = send_bytes(command_dict['set_inum_size_20000']) # set inum size to 1920x2000
 if r != OK: print(r)
 r = send_bytes(command_dict['reset_sequence_number']) # reset sequence number
 if r != OK: print(r)
-r = send_bytes(command_dict['disable_sequencer']) # disable sequencer
+r = send_bytes(command_dict['stop_sequencer']) # stop sequencer
 if r != OK: print(r)
 r = send_bytes(command_dict['set_sequencer_in_reset_state']) # set sequencer in reset state
 if r != OK: print(r)
